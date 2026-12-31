@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153d36">
+<title>YatraNova — Browser preview</title>
+<meta name="description" content="An India-first travel workspace for source-backed research, thoughtful itineraries, budgets and travel management.">
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/experience.css">
+<link rel="stylesheet" href="static/expedition.css">
+<link rel="stylesheet" href="static/preview.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="head">
+  <a class="brand" href="#" aria-label="YatraNova home"><span class="brand-icon brand-mountain"><svg aria-hidden="true" viewBox="0 0 48 32" fill="none"><path d="M2 27 17 7l7 8 8-12 14 23M10 17l7-4 6 4M26 13l6-5 5 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>YatraNova<small>TRAVEL INTELLIGENCE</small></span></a>
+  <nav id="public-nav" aria-label="Main navigation"><a href="#landing" class="nav-home">Home</a><a href="#discover">Destinations <span>⌄</span></a><a href="#experiences">Experiences <span>⌄</span></a><a href="#india">India Explorer</a><a href="#trust">About</a></nav>
+  <button id="open-auth" class="btn btn-dark">Try planner <span aria-hidden="true" class="cta-arrow">↗</span></button>
+  
+</header>
+<main id="main" tabindex="-1">
+  <section id="landing">
+    <div class="hero cinematic expedition">
+      <div class="hero-art" aria-hidden="true"><img src="static/travel-art/hero-expedition.webp" alt="" fetchpriority="high" width="1672" height="941"></div>
+      <div class="ambient-mist" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="pulse"></span> EXPLORE · HIKE · DISCOVER</div>
+        <h1>Your Next<br><em>Adventure</em> Awaits</h1>
+        <p>Discover hidden gems, plan unforgettable experiences and explore India with confidence. One intelligent travel companion from the first idea to the journey home.</p>
+        <div class="actions"><button class="btn btn-dark btn-big" id="hero-start">Explore destinations <span class="cta-arrow" aria-hidden="true">↗</span></button><a class="textlink" href="#quick-title">Plan my journey <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <div class="scene-hotspots" aria-label="Explore trip themes">
+        <button class="scene-hotspot summit" data-theme-index="0"><span>Mountain trails</span><i aria-hidden="true"></i></button>
+        <button class="scene-hotspot lake" data-theme-index="1"><span>Scenic escapes</span><i aria-hidden="true"></i></button>
+        <button class="scene-hotspot camp" data-theme-index="0"><span>Adventure camps</span><i aria-hidden="true"></i></button>
+      </div>
+      <aside class="hero-sidecard journey-card" aria-label="Destination inspiration">
+        <div class="journey-photo"><img id="journey-photo" src="static/travel-art/mountain.webp" alt="Illustrative alpine village"><span class="journey-photo-badge">EXPLORE INDIA</span><button id="journey-open" class="circle-arrow" type="button" aria-label="Plan selected destination">↗</button></div>
+        <div class="journey-body">
+          <span id="journey-category" class="hero-card-tag">MOUNTAIN ESCAPES</span><h3 id="journey-title">Manali, Himachal</h3><p id="journey-subtitle" class="journey-subtitle">⌖ Himachal Pradesh, India</p><p id="journey-description">Discover dramatic valleys and cultural sites. Check current road and weather conditions before going.</p>
+          <div class="journey-bottom"><div class="journey-dots" aria-label="Choose destination inspiration"><button type="button" data-theme-index="0" aria-label="Manali" aria-pressed="true"></button><button type="button" data-theme-index="1" aria-label="Goa" aria-pressed="false"></button><button type="button" data-theme-index="2" aria-label="Jaipur" aria-pressed="false"></button></div><span id="journey-position">01 / 03</span><button id="journey-next" class="journey-next" type="button" aria-label="Next destination">→</button></div>
+        </div>
+      </aside>
+      <div class="expedition-metrics" aria-label="India Explorer directory coverage">
+        <a href="#india"><span class="metric-symbol">⌖</span><span><strong id="hero-states">36</strong><small>States &amp; UTs</small></span></a><a href="#india"><span class="metric-symbol">▥</span><span><strong id="hero-districts">790</strong><small>District records</small></span></a><a href="#india"><span class="metric-symbol">✧</span><span><strong id="hero-pois">47</strong><small>Curated attractions</small></span></a>
+      </div>
+      <div class="cinematic-controls"><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="Pause scenic motion"><span aria-hidden="true">Ⅱ</span> Pause motion</button><div class="hero-credit">Illustrative scenery · browser preview, no live backend</div></div>
+    </div>
+    <section class="journey-quick" aria-labelledby="quick-title">
+      <div><p class="eyebrow">START WITH A PLACE</p><h2 id="quick-title">Where would you like to go?</h2><p>Choose a destination to generate an estimate and itinerary in your browser. No account or Qwen server is hosted on GitHub Pages.</p></div>
+      <form id="quick-plan" class="quick-form"><label for="quick-destination">Tell us where you want to go</label><div><input id="quick-destination" list="destination-list" maxlength="100" placeholder="e.g. Manali, Jaipur, Goa" required><button type="submit" class="btn btn-dark">Start planning ↗</button></div></form>
+    </section>
+    <section class="page-section" id="preview-planner">
+      <div class="section-intro"><div><p class="eyebrow">INTERACTIVE BROWSER EDITION</p><h2>Your adventure, planned.</h2></div><p>Source-linked public catalog and local planning assumptions. The authenticated FastAPI and Qwen edition runs separately. No booking, payment, live inventory or server-side storage.</p></div>
+      <form id="preview-trip-form" class="panel trip-form"><div class="form-grid">
+        <label>Starting city<input name="origin" list="destination-list" required value="Delhi"></label><label>Destination<select name="destination" required></select></label>
+        <label>Departure date<input name="start" type="date" required></label><label>Number of days<input name="days" type="number" min="1" max="30" value="4" required></label>
+        <label>Travellers<input name="travelers" type="number" min="1" max="20" value="2" required></label><label>Total budget (₹)<input name="budget" type="number" min="1" max="100000000" value="35000" required></label>
+        <label>Preferred transport<select name="transport"><option>Flight</option><option>Train</option><option>Bus</option><option>Car</option><option>Flexible</option></select></label>
+        <label>Travel style<select name="style"><option>Couple trip</option><option>Family vacation</option><option>Solo trip</option><option>Adventure</option><option>Pilgrimage</option></select></label>
+        <label class="full">Interests<input name="interests" value="Beaches, history, architecture, sightseeing" maxlength="150"></label>
+        <label class="full"><span class="muted">No prices or place availability are live.</span></label>
+      </div><button class="btn btn-dark" type="submit">Generate three estimated plans ↗</button></form><div id="preview-result" aria-live="polite"></div>
+      <datalist id="destination-list"></datalist>
+    </section>
+    <section id="experiences" class="page-section inspiration" aria-label="Travel inspiration">
+      <div class="section-intro"><div><p class="eyebrow">CHOOSE YOUR ESCAPE</p><h2>Find your kind of journey.</h2></div><p>Original illustrative imagery. Explore the actual research and available place records inside YatraNova.</p></div>
+      <div class="inspiration-grid">
+        <button class="inspiration-card mountain" data-inspiration="Manali"><span>01 / MOUNTAINS</span><strong>Into the hills</strong><small>Explore Manali ↗</small></button>
+        <button class="inspiration-card coast" data-inspiration="Goa"><span>02 / COASTLINE</span><strong>By the sea</strong><small>Explore Goa ↗</small></button>
+        <button class="inspiration-card heritage" data-inspiration="Jaipur"><span>03 / HERITAGE</span><strong>Stories in stone</strong><small>Explore Jaipur ↗</small></button>
+      </div>
+    </section>
+    <div class="proof-strip"><span>TRAVEL YOUR WAY</span><div>Family escapes</div><div>Solo adventures</div><div>Pilgrimages</div><div>Weekend getaways</div><div>International holidays</div></div>
+    <section id="features" class="page-section feature-band">
+      <div class="section-intro"><div><p class="eyebrow">03 / YOUR TRAVEL WORKSPACE</p><h2>A little more than a plan.</h2></div><p>Keep the practical details, evidence and memories in one place.</p></div>
+      <div class="feature-grid">
+        <article><span class="feature-number">01.</span><h3>A plan for every pace.</h3><p>Budget, balanced and premium allocation plans, side by side. Adjust the inputs before you commit.</p></article>
+        <article><span class="feature-number">02.</span><h3>Know what you spend.</h3><p>Compare estimated costs, set aside a reserve and plan your group budget. Actual expense tracking is in the full-stack edition.</p></article>
+        <article><span class="feature-number">03.</span><h3>A trip you can manage.</h3><p>The local full-stack edition provides private booking records and deadline alerts. The browser preview provides an itinerary snapshot.</p></article>
+      </div>
+    </section>
+    <section id="india" class="page-section">
+      <div class="section-intro"><div><p class="eyebrow">01 / INDIA EXPLORER</p><h2>Explore every corner.</h2></div><p>Find states, union territories and districts. Separate official directory coverage from currently verified travel information.</p></div>
+      <div class="panel"><label>Filter state or district<input id="region-filter" placeholder="Search e.g. Rajasthan, Siwan"></label><p class="hint">Dated administrative directory snapshot: 8 December 2026. Not comprehensive travel research.</p><div id="region-results"></div></div>
+    </section>
+    <section id="discover" class="page-section">
+      <div class="section-intro"><div><p class="eyebrow">02 / DESTINATION DISCOVERY</p><h2>Where will you go?</h2></div><p>Explore our curated destination library. Live hours, prices and access must be checked before travel.</p></div>
+      <div class="destination-grid" id="destination-grid"><p class="muted">Loading destination library…</p></div>
+    </section>
+    <section id="trust" class="page-section trust"><span class="eyebrow">04 / DESIGNED TO BE TRUSTWORTHY</span><h2>No guessing disguised as certainty.</h2><p>Source-backed recommendations are separate from estimated costs. We do not book, purchase or cancel anything on your behalf. Confirm current availability, advisories, prices and entry rules with the original providers.</p><button class="btn btn-dark" id="bottom-start">Start planning ↗</button></section>
+    <footer class="footer"><strong>YatraNova</strong><span>Plan intelligently. Travel confidently. Explore without worries.</span><span>Browser preview · No live booking</span></footer>
+  </section>
+
+  
+</main>
+<script src="static/catalog.js" defer></script><script src="static/preview.js" defer></script>
+</body></html>
