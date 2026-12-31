@@ -49,7 +49,7 @@
     </div>
     <section class="journey-quick" aria-labelledby="quick-title">
       <div><p class="eyebrow">START WITH A PLACE</p><h2 id="quick-title">Where would you like to go?</h2><p>Choose a destination to generate an estimate and itinerary in your browser. No account or Qwen server is hosted on GitHub Pages.</p></div>
-      <form id="quick-plan" class="quick-form"><label for="quick-destination">Tell us where you want to go</label><div><input id="quick-destination" list="destination-list" maxlength="100" placeholder="e.g. Manali, Jaipur, Goa" required><button type="submit" class="btn btn-dark">Start planning ↗</button></div></form>
+      <form id="quick-plan" class="quick-form"><label for="quick-destination">Tell us where you want to go</label><div><input id="quick-destination" list="destination-list" maxlength="100" placeholder="e.g. Manali, Jaipur, Goa" required aria-describedby="quick-coverage-message"><button type="submit" class="btn btn-dark">Start planning ↗</button></div><p id="quick-coverage-message" role="status" class="hint">Choose from 11 curated destinations. Other places need verified research.</p></form>
     </section>
     <section class="page-section" id="preview-planner">
       <div class="section-intro"><div><p class="eyebrow">INTERACTIVE BROWSER EDITION</p><h2>Your adventure, planned.</h2></div><p>Source-linked public catalog and local planning assumptions. The authenticated FastAPI and Qwen edition runs separately. No booking, payment, live inventory or server-side storage.</p></div>
