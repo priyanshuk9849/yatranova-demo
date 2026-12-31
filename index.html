@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#153d36">
-<title>YatraNova — Browser preview</title>
+<title>YatraNova — V6 Browser Preview</title>
 <meta name="description" content="An India-first travel workspace for source-backed research, thoughtful itineraries, budgets and travel management.">
 <link rel="stylesheet" href="static/app.css">
 <link rel="stylesheet" href="static/experience.css">
@@ -52,15 +52,15 @@
       <form id="quick-plan" class="quick-form"><label for="quick-destination">Tell us where you want to go</label><div><input id="quick-destination" list="destination-list" maxlength="100" placeholder="e.g. Manali, Jaipur, Goa" required aria-describedby="quick-coverage-message"><button type="submit" class="btn btn-dark">Start planning ↗</button></div><p id="quick-coverage-message" role="status" class="hint">Choose from 11 curated destinations. Other places need verified research.</p></form>
     </section>
     <section class="page-section" id="preview-planner">
-      <div class="section-intro"><div><p class="eyebrow">INTERACTIVE BROWSER EDITION</p><h2>Your adventure, planned.</h2></div><p>Source-linked public catalog and local planning assumptions. The authenticated FastAPI and Qwen edition runs separately. No booking, payment, live inventory or server-side storage.</p></div>
+      <div class="section-intro"><div><p class="eyebrow">V6 · INTERACTIVE BROWSER EDITION</p><h2>Your adventure, planned.</h2></div><p>Source-linked public catalog and local planning assumptions. The authenticated FastAPI and Qwen edition runs separately. No booking, payment, live inventory or server-side storage.</p></div>
       <form id="preview-trip-form" class="panel trip-form"><div class="form-grid">
         <label>Starting city<input name="origin" list="destination-list" required value="Delhi"></label><label>Destination<select name="destination" required></select></label>
         <label>Departure date<input name="start" type="date" required></label><label>Number of days<input name="days" type="number" min="1" max="30" value="4" required></label>
-        <label>Travellers<input name="travelers" type="number" min="1" max="20" value="2" required></label><label>Total budget (₹)<input name="budget" type="number" min="1" max="100000000" value="35000" required></label>
+        <label>Travellers<input name="travelers" type="number" min="1" max="20" value="2" required></label><label>Budget amount (₹)<input name="budget" type="number" min="1" max="100000000" value="35000" required></label><label>Budget basis<select name="budget_basis" required><option value="total">Total for all travellers</option><option value="per_person">Per traveller</option></select></label>
         <label>Preferred transport<select name="transport"><option>Flight</option><option>Train</option><option>Bus</option><option>Car</option><option>Flexible</option></select></label>
         <label>Travel style<select name="style"><option>Couple trip</option><option>Family vacation</option><option>Solo trip</option><option>Adventure</option><option>Pilgrimage</option></select></label>
         <label class="full">Interests<input name="interests" value="Beaches, history, architecture, sightseeing" maxlength="150"></label>
-        <label class="full"><span class="muted">No prices or place availability are live.</span></label>
+        <div class="full"><p class="hint">Group budget: <strong id="preview-group-total">₹35,000</strong>. No prices or place availability are live.</p><p id="preview-budget-error" role="status" class="hint"></p></div>
       </div><button class="btn btn-dark" type="submit">Generate three estimated plans ↗</button></form><div id="preview-result" aria-live="polite"></div>
       <datalist id="destination-list"></datalist>
     </section>
@@ -90,10 +90,10 @@
       <div class="destination-grid" id="destination-grid"><p class="muted">Loading destination library…</p></div>
     </section>
     <section id="trust" class="page-section trust"><span class="eyebrow">04 / DESIGNED TO BE TRUSTWORTHY</span><h2>No guessing disguised as certainty.</h2><p>Source-backed recommendations are separate from estimated costs. We do not book, purchase or cancel anything on your behalf. Confirm current availability, advisories, prices and entry rules with the original providers.</p><button class="btn btn-dark" id="bottom-start">Start planning ↗</button></section>
-    <footer class="footer"><strong>YatraNova</strong><span>Plan intelligently. Travel confidently. Explore without worries.</span><span>Browser preview · No live booking</span></footer>
+    <footer class="footer"><strong>YatraNova</strong><span>Plan intelligently. Travel confidently. Explore without worries.</span><span>V6 Browser preview · No live booking</span></footer>
   </section>
 
   
 </main>
-<script src="static/catalog.js" defer></script><script src="static/preview.js" defer></script>
+<script src="static/catalog.js" defer></script><script src="static/attraction-evidence.js?v=6" defer></script><script src="static/preview.js?v=6" defer></script>
 </body></html>
